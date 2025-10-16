@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Bot, Terminal, CheckCircle, Loader, AlertCircle } from 'lucide-react';
+import { Bot, CheckCircle, Loader, AlertCircle } from 'lucide-react';
 import React from 'react';
 
 const initialState: FormState = {
@@ -35,7 +35,7 @@ function SubmitButton() {
     <Button
       type="submit"
       disabled={pending}
-      className="w-full bg-[#7CFC00] text-primary-foreground font-bold shadow-lg hover:bg-[#7CFC00]/90"
+      className="w-full font-bold shadow-lg"
     >
       {pending ? (
         <>

@@ -29,7 +29,7 @@ export default function Page() {
         </div>
         <Button
           asChild
-          className="bg-[#7CFC00] text-primary-foreground shadow-lg hover:bg-[#7CFC00]/90 font-bold"
+          className="shadow-lg font-bold"
         >
           <Link href="/workout-plan">
             Generar Nuevo Entrenamiento <Bot className="ml-2" />
