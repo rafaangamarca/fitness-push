@@ -1,7 +1,7 @@
 export type Exercise = {
   name: string;
   muscleGroup: string;
-  difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
+  difficulty: 'Principiante' | 'Intermedio' | 'Avanzado';
   instructions: string;
   imageId: string;
 };

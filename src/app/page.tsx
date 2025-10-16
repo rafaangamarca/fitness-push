@@ -21,10 +21,10 @@ export default function Page() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight font-headline">
-            Dashboard
+            Panel de control
           </h1>
           <p className="text-muted-foreground">
-            Welcome back! Here&apos;s your fitness snapshot.
+            ¡Bienvenido de nuevo! Aquí tienes un resumen de tu estado físico.
           </p>
         </div>
         <Button
@@ -32,7 +32,7 @@ export default function Page() {
           className="bg-[#7CFC00] text-primary-foreground shadow-lg hover:bg-[#7CFC00]/90 font-bold"
         >
           <Link href="/workout-plan">
-            Generate New Workout <Bot className="ml-2" />
+            Generar Nuevo Entrenamiento <Bot className="ml-2" />
           </Link>
         </Button>
       </div>
@@ -40,9 +40,9 @@ export default function Page() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>This Week&apos;s Progress</CardTitle>
+            <CardTitle>Progreso de esta semana</CardTitle>
             <CardDescription>
-              Volume lifted this week compared to last week.
+              Volumen levantado esta semana en comparación con la semana pasada.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -51,8 +51,8 @@ export default function Page() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Active Goal</CardTitle>
-            <CardDescription>Your primary goal and progress.</CardDescription>
+            <CardTitle>Meta Activa</CardTitle>
+            <CardDescription>Tu objetivo principal y tu progreso.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center gap-4">
@@ -60,16 +60,16 @@ export default function Page() {
                 <Target className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <p className="font-semibold">Lose 5kg</p>
+                <p className="font-semibold">Perder 5kg</p>
                 <p className="text-sm text-muted-foreground">
-                  Target: 75kg / Current: 78kg
+                  Objetivo: 75kg / Actual: 78kg
                 </p>
               </div>
             </div>
             <Progress value={60} className="h-2" />
             <Button variant="outline" className="w-full" asChild>
               <Link href="/goals">
-                View All Goals <ArrowRight className="ml-2" />
+                Ver Todas las Metas <ArrowRight className="ml-2" />
               </Link>
             </Button>
           </CardContent>
@@ -79,8 +79,8 @@ export default function Page() {
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Today&apos;s Workout</CardTitle>
-            <CardDescription>Chest Day - Push yourself!</CardDescription>
+            <CardTitle>Entrenamiento de Hoy</CardTitle>
+            <CardDescription>Día de Pecho - ¡Da lo mejor de ti!</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-start gap-4">
@@ -88,27 +88,27 @@ export default function Page() {
                 src={heroImage?.imageUrl ?? 'https://picsum.photos/seed/6/150/150'}
                 width={120}
                 height={120}
-                alt="Today's Workout"
+                alt="Entrenamiento de Hoy"
                 className="rounded-lg object-cover aspect-square"
                 data-ai-hint={heroImage?.imageHint ?? 'chest workout'}
               />
               <div className="space-y-3 flex-1 text-sm">
                 <div className="flex justify-between items-center">
-                  <p>Bench Press</p>
+                  <p>Press de Banca</p>
                   <p className="font-medium text-muted-foreground">
-                    3 sets x 8-10 reps
+                    3 series x 8-10 reps
                   </p>
                 </div>
                 <div className="flex justify-between items-center">
-                  <p>Incline Dumbbell Press</p>
+                  <p>Press Inclinado con Mancuernas</p>
                   <p className="font-medium text-muted-foreground">
-                    3 sets x 10-12 reps
+                    3 series x 10-12 reps
                   </p>
                 </div>
                 <div className="flex justify-between items-center">
-                  <p>Cable Flyes</p>
+                  <p>Aperturas con Cable</p>
                   <p className="font-medium text-muted-foreground">
-                    4 sets x 12-15 reps
+                    4 series x 12-15 reps
                   </p>
                 </div>
               </div>
@@ -117,8 +117,8 @@ export default function Page() {
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Quick Links</CardTitle>
-            <CardDescription>Jump right into action.</CardDescription>
+            <CardTitle>Accesos Rápidos</CardTitle>
+            <CardDescription>Pasa directamente a la acción.</CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-4">
             <Button
@@ -128,7 +128,7 @@ export default function Page() {
             >
               <Link href="/nutrition">
                 <NotebookText />
-                Log Nutrition
+                Registrar Nutrición
               </Link>
             </Button>
             <Button
@@ -138,7 +138,7 @@ export default function Page() {
             >
               <Link href="/exercise-library">
                 <Dumbbell />
-                Explore Exercises
+                Explorar Ejercicios
               </Link>
             </Button>
           </CardContent>

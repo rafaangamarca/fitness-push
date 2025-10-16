@@ -16,23 +16,23 @@ import {z} from 'genkit';
 const GeneratePersonalizedWorkoutPlanInputSchema = z.object({
   fitnessLevel: z
     .enum(['beginner', 'intermediate', 'advanced'])
-    .describe('The user\'s current fitness level.'),
+    .describe('El nivel de condición física actual del usuario.'),
   goals: z
     .string()
     .describe(
-      'The user\'s fitness goals, e.g., weight loss, muscle gain, general fitness.'
+      'Los objetivos de fitness del usuario, p. ej., pérdida de peso, ganancia muscular, estado físico general.'
     ),
   equipment: z
     .string()
     .describe(
-      'The equipment available to the user, e.g., dumbbells, resistance bands, gym access.'
+      'El equipo disponible para el usuario, p. ej., mancuernas, bandas de resistencia, acceso al gimnasio.'
     ),
   workoutDuration: z
     .string()
-    .describe('The duration of each workout session in minutes'),
+    .describe('La duración de cada sesión de entrenamiento en minutos'),
   workoutFrequency: z
     .string()
-    .describe('How many times per week the user wants to workout'),
+    .describe('Cuántas veces por semana el usuario quiere entrenar'),
 });
 
 export type GeneratePersonalizedWorkoutPlanInput = z.infer<
@@ -42,7 +42,7 @@ export type GeneratePersonalizedWorkoutPlanInput = z.infer<
 const GeneratePersonalizedWorkoutPlanOutputSchema = z.object({
   workoutPlan: z
     .string()
-    .describe('A personalized workout plan based on the user input.'),
+    .describe('Un plan de entrenamiento personalizado basado en la entrada del usuario.'),
 });
 
 export type GeneratePersonalizedWorkoutPlanOutput = z.infer<
@@ -59,15 +59,15 @@ const prompt = ai.definePrompt({
   name: 'generatePersonalizedWorkoutPlanPrompt',
   input: {schema: GeneratePersonalizedWorkoutPlanInputSchema},
   output: {schema: GeneratePersonalizedWorkoutPlanOutputSchema},
-  prompt: `You are an expert fitness coach. Generate a personalized workout plan based on the user's fitness level, goals, available equipment, workout duration, and workout frequency.
+  prompt: `Eres un experto entrenador físico. Genera un plan de entrenamiento personalizado basado en el nivel de condición física, los objetivos, el equipo disponible, la duración del entrenamiento y la frecuencia de entrenamiento del usuario. La respuesta debe estar en español.
 
-Fitness Level: {{{fitnessLevel}}}
-Goals: {{{goals}}}
-Available Equipment: {{{equipment}}}
-Workout Duration: {{{workoutDuration}}} minutes
-Workout Frequency: {{{workoutFrequency}}} times per week
+Nivel de Condición Física: {{{fitnessLevel}}}
+Objetivos: {{{goals}}}
+Equipo Disponible: {{{equipment}}}
+Duración del Entrenamiento: {{{workoutDuration}}} minutos
+Frecuencia del Entrenamiento: {{{workoutFrequency}}} veces por semana
 
-Workout Plan:`,
+Plan de Entrenamiento:`,
 });
 
 const generatePersonalizedWorkoutPlanFlow = ai.defineFlow(

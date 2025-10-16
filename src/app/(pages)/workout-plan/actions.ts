@@ -8,16 +8,16 @@ import { z } from 'zod';
 
 const formSchema = z.object({
   fitnessLevel: z.enum(['beginner', 'intermediate', 'advanced']),
-  goals: z.string().min(3, 'Goals must be at least 3 characters long.'),
-  equipment: z.string().min(3, 'Please list available equipment.'),
+  goals: z.string().min(3, 'Las metas deben tener al menos 3 caracteres.'),
+  equipment: z.string().min(3, 'Por favor, enumera el equipo disponible.'),
   workoutDuration: z.coerce
-    .number({ invalid_type_error: 'Please enter a number' })
-    .min(10, 'Duration must be at least 10 minutes')
+    .number({ invalid_type_error: 'Por favor, introduce un número' })
+    .min(10, 'La duración debe ser de al menos 10 minutos')
     .max(180)
     .transform(String),
   workoutFrequency: z.coerce
-    .number({ invalid_type_error: 'Please enter a number' })
-    .min(1, 'Frequency must be at least 1 day per week')
+    .number({ invalid_type_error: 'Por favor, introduce un número' })
+    .min(1, 'La frecuencia debe ser de al menos 1 día por semana')
     .max(7)
     .transform(String),
 });
@@ -48,7 +48,7 @@ export async function generatePlan(
 
   if (!validatedFields.success) {
     return {
-      message: 'Please fix the errors below.',
+      message: 'Por favor, corrige los errores a continuación.',
       errors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -58,13 +58,13 @@ export async function generatePlan(
       validatedFields.data as GeneratePersonalizedWorkoutPlanInput
     );
     return {
-      message: 'Successfully generated your workout plan!',
+      message: '¡Tu plan de entrenamiento se ha generado con éxito!',
       workoutPlan: result.workoutPlan,
     };
   } catch (e) {
     console.error(e);
     return {
-      message: 'Failed to generate workout plan. Please try again.',
+      message: 'Error al generar el plan de entrenamiento. Por favor, inténtalo de nuevo.',
     };
   }
 }

@@ -40,10 +40,10 @@ function SubmitButton() {
       {pending ? (
         <>
           <Loader className="mr-2 h-4 w-4 animate-spin" />
-          Generating...
+          Generando...
         </>
       ) : (
-        'Generate Plan'
+        'Generar Plan'
       )}
       <Bot className="ml-2 h-4 w-4" />
     </Button>
@@ -60,23 +60,23 @@ export function WorkoutForm() {
       <form action={formAction}>
         <Card>
           <CardHeader>
-            <CardTitle>Your Fitness Profile</CardTitle>
+            <CardTitle>Tu Perfil de Fitness</CardTitle>
             <CardDescription>
-              All fields are required to generate your personalized plan.
+              Todos los campos son obligatorios para generar tu plan personalizado.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label htmlFor="fitnessLevel">Fitness Level</Label>
+                <Label htmlFor="fitnessLevel">Nivel de Condición Física</Label>
                 <Select name="fitnessLevel" onValueChange={setFitnessLevel} value={fitnessLevel}>
                   <SelectTrigger id="fitnessLevel">
-                    <SelectValue placeholder="Select your level" />
+                    <SelectValue placeholder="Selecciona tu nivel" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="beginner">Beginner</SelectItem>
-                    <SelectItem value="intermediate">Intermediate</SelectItem>
-                    <SelectItem value="advanced">Advanced</SelectItem>
+                    <SelectItem value="beginner">Principiante</SelectItem>
+                    <SelectItem value="intermediate">Intermedio</SelectItem>
+                    <SelectItem value="advanced">Avanzado</SelectItem>
                   </SelectContent>
                 </Select>
                 {state.errors?.fitnessLevel && (
@@ -86,11 +86,11 @@ export function WorkoutForm() {
                 )}
               </div>
                  <div className="space-y-2">
-                <Label htmlFor="goals">Primary Goal</Label>
+                <Label htmlFor="goals">Objetivo Principal</Label>
                 <Input
                   id="goals"
                   name="goals"
-                  placeholder="e.g., Weight loss, muscle gain"
+                  placeholder="Ej., Pérdida de peso, ganar músculo"
                 />
                 {state.errors?.goals && (
                   <p className="text-sm text-destructive">
@@ -101,11 +101,11 @@ export function WorkoutForm() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="equipment">Available Equipment</Label>
+              <Label htmlFor="equipment">Equipo Disponible</Label>
               <Textarea
                 id="equipment"
                 name="equipment"
-                placeholder="e.g., Dumbbells, resistance bands, full gym access"
+                placeholder="Ej., Mancuernas, bandas de resistencia, acceso a gimnasio completo"
               />
               {state.errors?.equipment && (
                 <p className="text-sm text-destructive">
@@ -116,12 +116,12 @@ export function WorkoutForm() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label htmlFor="workoutDuration">Workout Duration (minutes)</Label>
+                <Label htmlFor="workoutDuration">Duración del Entrenamiento (minutos)</Label>
                 <Input
                   id="workoutDuration"
                   name="workoutDuration"
                   type="number"
-                  placeholder="e.g., 45"
+                  placeholder="Ej., 45"
                 />
                  {state.errors?.workoutDuration && (
                   <p className="text-sm text-destructive">
@@ -130,12 +130,12 @@ export function WorkoutForm() {
                 )}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="workoutFrequency">Workouts per week</Label>
+                <Label htmlFor="workoutFrequency">Entrenamientos por semana</Label>
                 <Input
                   id="workoutFrequency"
                   name="workoutFrequency"
                   type="number"
-                  placeholder="e.g., 3"
+                  placeholder="Ej., 3"
                 />
                 {state.errors?.workoutFrequency && (
                   <p className="text-sm text-destructive">
@@ -153,7 +153,7 @@ export function WorkoutForm() {
       {state.message && state.workoutPlan && (
         <Alert className="mt-8">
           <CheckCircle className="h-4 w-4" />
-          <AlertTitle>Success!</AlertTitle>
+          <AlertTitle>¡Éxito!</AlertTitle>
           <AlertDescription>{state.message}</AlertDescription>
         </Alert>
       )}
@@ -168,7 +168,7 @@ export function WorkoutForm() {
 
       {state.workoutPlan && (
         <div className="mt-8">
-            <h2 className="text-2xl font-bold tracking-tight font-headline mb-4 text-center">Your Personal Workout Plan</h2>
+            <h2 className="text-2xl font-bold tracking-tight font-headline mb-4 text-center">Tu Plan de Entrenamiento Personal</h2>
           <Card className="bg-primary/5">
             <CardContent className="p-6">
               <pre className="whitespace-pre-wrap font-body text-sm">

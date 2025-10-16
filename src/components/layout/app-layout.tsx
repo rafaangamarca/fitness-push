@@ -24,12 +24,12 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 const menuItems = [
-  { href: '/', label: 'Dashboard', icon: Home },
-  { href: '/workout-plan', label: 'AI Workout Plan', icon: Bot },
-  { href: '/exercise-library', label: 'Exercise Library', icon: BookOpen },
-  { href: '/progress', label: 'Progress', icon: LineChart },
-  { href: '/goals', label: 'Goals', icon: Target },
-  { href: '/nutrition', label: 'Nutrition', icon: NotebookText },
+  { href: '/', label: 'Panel', icon: Home },
+  { href: '/workout-plan', label: 'Plan de Entrenamiento IA', icon: Bot },
+  { href: '/exercise-library', label: 'Biblioteca de Ejercicios', icon: BookOpen },
+  { href: '/progress', label: 'Progreso', icon: LineChart },
+  { href: '/goals', label: 'Metas', icon: Target },
+  { href: '/nutrition', label: 'Nutrición', icon: NotebookText },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {

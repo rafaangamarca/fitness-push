@@ -22,10 +22,10 @@ export default function ExerciseLibraryPage() {
     <div className="p-4 sm:p-6 lg:p-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
-          Exercise Library
+          Biblioteca de Ejercicios
         </h1>
         <p className="text-muted-foreground">
-          Find your next favorite exercise.
+          Encuentra tu próximo ejercicio favorito.
         </p>
       </div>
 
@@ -53,7 +53,7 @@ export default function ExerciseLibraryPage() {
               <CardContent className="flex-grow flex flex-col">
                 <Accordion type="single" collapsible className="w-full">
                   <AccordionItem value="item-1">
-                    <AccordionTrigger>How to perform</AccordionTrigger>
+                    <AccordionTrigger>Cómo realizar</AccordionTrigger>
                     <AccordionContent className="text-muted-foreground">
                       {exercise.instructions}
                     </AccordionContent>
