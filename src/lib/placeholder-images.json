@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "Person working out in a modern gym",
+      "imageUrl": "https://picsum.photos/seed/fitness1/1200/800",
+      "imageHint": "gym workout"
+    },
+    {
+      "id": "2",
+      "description": "A healthy and colorful meal",
+      "imageUrl": "https://picsum.photos/seed/nutrition1/600/400",
+      "imageHint": "healthy food"
+    },
+    {
+      "id": "3",
+      "description": "Person running outdoors",
+      "imageUrl": "https://picsum.photos/seed/running1/600/400",
+      "imageHint": "running outdoors"
+    },
+    {
+      "id": "4",
+      "description": "Person doing yoga or stretching",
+      "imageUrl": "https://picsum.photos/seed/yoga1/600/400",
+      "imageHint": "yoga pose"
+    },
+    {
+      "id": "5",
+      "description": "Dumbbells on a rack",
+      "imageUrl": "https://picsum.photos/seed/weights1/600/400",
+      "imageHint": "gym weights"
+    },
+    {
+      "id": "6",
+      "description": "Bench press exercise",
+      "imageUrl": "https://picsum.photos/seed/benchpress/600/400",
+      "imageHint": "bench press"
+    },
+    {
+      "id": "7",
+      "description": "Squat exercise",
+      "imageUrl": "https://picsum.photos/seed/squat/600/400",
+      "imageHint": "barbell squat"
+    },
+    {
+      "id": "8",
+      "description": "Deadlift exercise",
+      "imageUrl": "https://picsum.photos/seed/deadlift/600/400",
+      "imageHint": "barbell deadlift"
+    },
+    {
+      "id": "9",
+      "description": "Pull-up exercise",
+      "imageUrl": "https://picsum.photos/seed/pullup/600/400",
+      "imageHint": "pull up"
+    }
+  ]
 }
