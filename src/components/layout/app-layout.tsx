@@ -19,6 +19,7 @@ import {
   NotebookText,
   Dumbbell,
   Swords,
+  Star,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -62,6 +63,20 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           ))}
         </SidebarMenu>
         <SidebarFooter className="mt-auto">
+            <SidebarMenu>
+                 <SidebarMenuItem>
+                    <SidebarMenuButton
+                        asChild
+                        isActive={pathname.startsWith('/memberships')}
+                        tooltip="Membresías"
+                    >
+                        <Link href="#">
+                            <Star />
+                            <span>Membresías</span>
+                        </Link>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
           <SidebarTrigger />
         </SidebarFooter>
       </Sidebar>
