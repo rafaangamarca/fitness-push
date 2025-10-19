@@ -94,7 +94,7 @@ export default function Page() {
               />
               <div className="space-y-3 flex-1 text-sm">
                 <div className="flex justify-between items-center">
-                  <p>press banca</p>
+                  <p>Press banca</p>
                   <p className="font-medium text-muted-foreground">
                     3 series x 8-10 reps
                   </p>

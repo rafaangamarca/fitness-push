@@ -44,7 +44,7 @@ export default function ExerciseLibraryPage() {
                     data-ai-hint={image?.imageHint ?? 'fitness exercise'}
                   />
                 </div>
-                <CardTitle>{exercise.name === 'press banca' ? 'Press de Banca' : exercise.name}</CardTitle>
+                <CardTitle>{exercise.name}</CardTitle>
                 <div className="flex gap-2 pt-1">
                   <Badge variant="secondary">{exercise.muscleGroup}</Badge>
                   <Badge variant="outline">{exercise.difficulty}</Badge>
