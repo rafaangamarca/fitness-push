@@ -1,0 +1,220 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Protects user profile information. Only the authenticated user can read/write their own profile.
+     * @path /users/{userId}
+     * @allow (create) - Authenticated user creates their own profile with matching userId and request.auth.uid.
+     * @allow (get, update, delete) - Authenticated user with matching userId.
+     * @deny (create) - User attempts to create a profile with a userId that doesn't match their auth.uid.
+     * @deny (list) - Listing user profiles is not allowed.
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource.data != null;
+      }
+
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Protects workout plans for each user. Only the authenticated user can read/write their own workout plans.
+     * @path /users/{userId}/workoutPlans/{workoutPlanId}
+     * @allow (create) - Authenticated user creates a workout plan under their userId.
+     * @allow (get, update, delete) - Authenticated user with matching userId.
+     * @deny (create) - User attempts to create a workout plan under a different userId.
+     * @deny (list) - Only owner can list
+     * @principle Enforces document ownership for writes and prevents unauthorized access.
+     */
+    match /users/{userId}/workoutPlans/{workoutPlanId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource.data != null;
+      }
+      
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows public read access to the exercise library.
+     * @path /exercises/{exerciseId}
+     * @allow (get, list) - Any user can read the exercises.
+     * @deny (create, update, delete) - No one can create, update, or delete exercises.
+     * @principle Allows public read access while restricting write access.
+     */
+    match /exercises/{exerciseId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Protects workout sessions for each user. Only the authenticated user can read/write their own workout sessions.
+     * @path /users/{userId}/workoutSessions/{workoutSessionId}
+     * @allow (create) - Authenticated user creates a workout session under their userId.
+     * @allow (get, update, delete) - Authenticated user with matching userId.
+     * @deny (create) - User attempts to create a workout session under a different userId.
+     * @deny (list) - Only owner can list
+     * @principle Enforces document ownership for writes and prevents unauthorized access.
+     */
+    match /users/{userId}/workoutSessions/{workoutSessionId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource.data != null;
+      }
+      
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Protects exercise sets for each workout session. Only the authenticated user can read/write their own exercise sets.
+     * @path /users/{userId}/workoutSessions/{workoutSessionId}/exerciseSets/{exerciseSetId}
+     * @allow (create) - Authenticated user creates an exercise set under their userId.
+     * @allow (get, update, delete) - Authenticated user with matching userId.
+     * @deny (create) - User attempts to create an exercise set under a different userId.
+     * @deny (list) - Only owner can list
+     * @principle Enforces document ownership for writes and prevents unauthorized access.
+     */
+    match /users/{userId}/workoutSessions/{workoutSessionId}/exerciseSets/{exerciseSetId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource.data != null;
+      }
+      
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Protects nutrition entries for each user. Only the authenticated user can read/write their own nutrition entries.
+     * @path /users/{userId}/nutritionEntries/{nutritionEntryId}
+     * @allow (create) - Authenticated user creates a nutrition entry under their userId.
+     * @allow (get, update, delete) - Authenticated user with matching userId.
+     * @deny (create) - User attempts to create a nutrition entry under a different userId.
+     * @deny (list) - Only owner can list
+     * @principle Enforces document ownership for writes and prevents unauthorized access.
+     */
+    match /users/{userId}/nutritionEntries/{nutritionEntryId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource.data != null;
+      }
+      
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Protects goals for each user. Only the authenticated user can read/write their own goals.
+     * @path /users/{userId}/goals/{goalId}
+     * @allow (create) - Authenticated user creates a goal under their userId.
+     * @allow (get, update, delete) - Authenticated user with matching userId.
+     * @deny (create) - User attempts to create a goal under a different userId.
+     * @deny (list) - Only owner can list
+     * @principle Enforces document ownership for writes and prevents unauthorized access.
+     */
+    match /users/{userId}/goals/{goalId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource.data != null;
+      }
+      
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    /**
+     * @description Protects progress logs for each user. Only the authenticated user can read/write their own progress logs.
+     * @path /users/{userId}/progressLogs/{progressLogId}
+     * @allow (create) - Authenticated user creates a progress log under their userId.
+     * @allow (get, update, delete) - Authenticated user with matching userId.
+     * @deny (create) - User attempts to create a progress log under a different userId.
+     * @deny (list) - Only owner can list
+     * @principle Enforces document ownership for writes and prevents unauthorized access.
+     */
+    match /users/{userId}/progressLogs/{progressLogId} {
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource.data != null;
+      }
+      
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isExistingOwner(userId);
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile within the FitSmart application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "User's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "User's last name."
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "description": "User's date of birth.",
+          "format": "date-time"
+        },
+        "height": {
+          "type": "number",
+          "description": "User's height in centimeters."
+        },
+        "weight": {
+          "type": "number",
+          "description": "User's weight in kilograms."
+        },
+        "fitnessGoal": {
+          "type": "string",
+          "description": "User's fitness goal (e.g., lose weight, gain muscle)."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "firstName",
+        "lastName",
+        "dateOfBirth",
+        "height",
+        "weight",
+        "fitnessGoal"
+      ]
+    },
+    "WorkoutPlan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WorkoutPlan",
+      "type": "object",
+      "description": "Represents a workout plan generated for a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the WorkoutPlan entity."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N WorkoutPlan)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the workout plan."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the workout plan."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Duration of the workout plan in days."
+        },
+        "equipmentNeeded": {
+          "type": "string",
+          "description": "List of equipment needed for the workout plan."
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "name",
+        "description",
+        "duration",
+        "equipmentNeeded"
+      ]
+    },
+    "Exercise": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Exercise",
+      "type": "object",
+      "description": "Represents a specific exercise in the exercise library.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Exercise entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the exercise."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the exercise."
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "URL of the video demonstrating the exercise.",
+          "format": "uri"
+        },
+        "muscleGroup": {
+          "type": "string",
+          "description": "Muscle group targeted by the exercise (e.g., chest, legs)."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "videoUrl",
+        "muscleGroup"
+      ]
+    },
+    "WorkoutSession": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WorkoutSession",
+      "type": "object",
+      "description": "Represents a workout session performed by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the WorkoutSession entity."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N WorkoutSession)"
+        },
+        "workoutPlanId": {
+          "type": "string",
+          "description": "Reference to WorkoutPlan. (Relationship: WorkoutPlan 1:N WorkoutSession)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the workout session.",
+          "format": "date-time"
+        },
+        "duration": {
+          "type": "number",
+          "description": "Duration of the workout session in minutes."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any notes about the workout session."
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "workoutPlanId",
+        "date",
+        "duration"
+      ]
+    },
+    "ExerciseSet": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ExerciseSet",
+      "type": "object",
+      "description": "Represents a set of an exercise performed during a workout session.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ExerciseSet entity."
+        },
+        "workoutSessionId": {
+          "type": "string",
+          "description": "Reference to WorkoutSession. (Relationship: WorkoutSession 1:N ExerciseSet)"
+        },
+        "exerciseId": {
+          "type": "string",
+          "description": "Reference to Exercise. (Relationship: Exercise 1:N ExerciseSet)"
+        },
+        "reps": {
+          "type": "number",
+          "description": "Number of repetitions performed in the set."
+        },
+        "weight": {
+          "type": "number",
+          "description": "Weight lifted in kilograms for the set."
+        }
+      },
+      "required": [
+        "id",
+        "workoutSessionId",
+        "exerciseId",
+        "reps",
+        "weight"
+      ]
+    },
+    "NutritionEntry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NutritionEntry",
+      "type": "object",
+      "description": "Represents a user's nutrition entry.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the NutritionEntry entity."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N NutritionEntry)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the nutrition entry.",
+          "format": "date-time"
+        },
+        "foodName": {
+          "type": "string",
+          "description": "Name of the food consumed."
+        },
+        "calories": {
+          "type": "number",
+          "description": "Number of calories in the food."
+        },
+        "protein": {
+          "type": "number",
+          "description": "Amount of protein in grams."
+        },
+        "carbs": {
+          "type": "number",
+          "description": "Amount of carbohydrates in grams."
+        },
+        "fat": {
+          "type": "number",
+          "description": "Amount of fat in grams."
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "date",
+        "foodName",
+        "calories",
+        "protein",
+        "carbs",
+        "fat"
+      ]
+    },
+    "Goal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Goal",
+      "type": "object",
+      "description": "Represents a fitness goal set by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Goal entity."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N Goal)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the goal (e.g., lose 10 pounds)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the goal."
+        },
+        "targetValue": {
+          "type": "number",
+          "description": "The target value to achieve for the goal."
+        },
+        "currentValue": {
+          "type": "number",
+          "description": "The current value towards achieving the goal."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date of the goal.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date or deadline for the goal.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "name",
+        "description",
+        "targetValue",
+        "currentValue",
+        "startDate",
+        "endDate"
+      ]
+    },
+    "ProgressLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ProgressLog",
+      "type": "object",
+      "description": "Represents a log of user's progress over time. Useful for visualizing progress towards goals.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ProgressLog entity."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ProgressLog)"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of the progress log entry.",
+          "format": "date-time"
+        },
+        "weight": {
+          "type": "number",
+          "description": "User's weight at the time of the log (in kg)."
+        },
+        "bodyFatPercentage": {
+          "type": "number",
+          "description": "User's body fat percentage at the time of the log."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any notes or observations about the progress."
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "date",
+        "weight"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information.  Path-based ownership. Includes denormalized user ID for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/workoutPlans/{workoutPlanId}",
+        "definition": {
+          "entityName": "WorkoutPlan",
+          "schema": {
+            "$ref": "#/backend/entities/WorkoutPlan"
+          },
+          "description": "Stores workout plans for each user. Path-based ownership. Includes denormalized user ID for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "workoutPlanId",
+              "description": "The unique identifier for the workout plan."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/exercises/{exerciseId}",
+        "definition": {
+          "entityName": "Exercise",
+          "schema": {
+            "$ref": "#/backend/entities/Exercise"
+          },
+          "description": "Stores the master list of exercises. Publicly readable.",
+          "params": [
+            {
+              "name": "exerciseId",
+              "description": "The unique identifier for the exercise."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/workoutSessions/{workoutSessionId}",
+        "definition": {
+          "entityName": "WorkoutSession",
+          "schema": {
+            "$ref": "#/backend/entities/WorkoutSession"
+          },
+          "description": "Stores workout sessions for each user. Path-based ownership. Includes denormalized user ID for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "workoutSessionId",
+              "description": "The unique identifier for the workout session."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/workoutSessions/{workoutSessionId}/exerciseSets/{exerciseSetId}",
+        "definition": {
+          "entityName": "ExerciseSet",
+          "schema": {
+            "$ref": "#/backend/entities/ExerciseSet"
+          },
+          "description": "Stores exercise sets for each workout session. Path-based ownership. Includes denormalized user ID for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "workoutSessionId",
+              "description": "The unique identifier for the workout session."
+            },
+            {
+              "name": "exerciseSetId",
+              "description": "The unique identifier for the exercise set."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/nutritionEntries/{nutritionEntryId}",
+        "definition": {
+          "entityName": "NutritionEntry",
+          "schema": {
+            "$ref": "#/backend/entities/NutritionEntry"
+          },
+          "description": "Stores nutrition entries for each user. Path-based ownership. Includes denormalized user ID for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "nutritionEntryId",
+              "description": "The unique identifier for the nutrition entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/goals/{goalId}",
+        "definition": {
+          "entityName": "Goal",
+          "schema": {
+            "$ref": "#/backend/entities/Goal"
+          },
+          "description": "Stores goals for each user. Path-based ownership. Includes denormalized user ID for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "goalId",
+              "description": "The unique identifier for the goal."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/progressLogs/{progressLogId}",
+        "definition": {
+          "entityName": "ProgressLog",
+          "schema": {
+            "$ref": "#/backend/entities/ProgressLog"
+          },
+          "description": "Stores progress logs for each user. Path-based ownership. Includes denormalized user ID for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "progressLogId",
+              "description": "The unique identifier for the progress log."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability. User-specific data is nested under the `/users/{userId}` path to ensure clear ownership and simplified security rules. Data that requires more complex authorization (e.g., collaborative workout plans) uses membership maps stored directly on the document to avoid `get()` calls in security rules. To facilitate the 'Progress Tracking' feature, `ProgressLog` entries are stored under each user's profile. This approach enables efficient querying and visualization of progress over time. \n\n**Authorization Independence:** User profiles, workout plans, nutrition entries, goals, and progress logs are all nested under `/users/{userId}`, eliminating the need for `get()` calls to verify ownership.\n\n**QAPs (Query-based Authorization and Privacy):**\n*   List all workouts for a user: This is achieved by querying `/users/{userId}/workoutPlans`. The security rules can easily verify `request.auth.uid == userId`.\n*   List all nutrition entries for a user: Similarly, query `/users/{userId}/nutritionEntries`.\n*   List all progress logs for a user: Query `/users/{userId}/progressLogs`. This structure allows secure listing of the progress logs as the security rules can check if the request comes from the user."
+  }
+}
