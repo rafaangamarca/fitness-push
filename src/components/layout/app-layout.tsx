@@ -41,7 +41,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarHeader>
           <div className="flex items-center gap-2.5">
             <Dumbbell className="size-7 text-primary" />
-            <h1 className="text-xl font-bold font-headline">FitSmart</h1>
+            <h1 className="text-xl font-bold font-headline">FitPulse</h1>
           </div>
         </SidebarHeader>
         <SidebarMenu className="flex-1">

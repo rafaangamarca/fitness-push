@@ -5,8 +5,8 @@ import { AppLayout } from '@/components/layout/app-layout';
 import { Dumbbell } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'FitSmart',
-  description: 'Tu viaje de fitness personalizado comienza aquí.',
+  title: 'FitPulse',
+  description: 'FitPulse es una aplicación diseñada para mejorar la salud física y el bienestar de los usuarios mediante rutinas de entrenamiento personalizadas y seguimiento de progreso.',
 };
 
 export default function RootLayout({
