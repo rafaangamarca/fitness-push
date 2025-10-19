@@ -36,3 +36,20 @@ export type NutritionEntry = {
     fat: number;
     userProfileId: string;
 }
+
+export type Challenge = {
+    id: string;
+    name: string;
+    description: string;
+    startDate: Timestamp;
+    endDate: Timestamp;
+    metric: 'pasos' | 'minutos de entrenamiento';
+    status: 'próximo' | 'activo' | 'completado';
+}
+
+export type ChallengeParticipant = {
+    id: string; // Corresponds to userProfileId
+    name: string;
+    avatarUrl: string;
+    score: number;
+}

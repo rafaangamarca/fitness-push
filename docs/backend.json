@@ -344,6 +344,75 @@
         "date",
         "weight"
       ]
+    },
+    "Challenge": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Challenge",
+      "type": "object",
+      "description": "Represents a weekly challenge for users to compete in.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Challenge entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the challenge (e.g., 'Weekly Step Challenge')."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the challenge."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date of the challenge.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date of the challenge.",
+          "format": "date-time"
+        },
+        "metric": {
+          "type": "string",
+          "description": "The metric used for the challenge (e.g., 'steps', 'workoutMinutes')."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["upcoming", "active", "completed"],
+          "description": "The current status of the challenge."
+        },
+        "creatorId": {
+          "type": "string",
+          "description": "The ID of the user who created the challenge."
+        }
+      },
+      "required": ["id", "name", "description", "startDate", "endDate", "metric", "status", "creatorId"]
+    },
+    "ChallengeParticipant": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChallengeParticipant",
+      "type": "object",
+      "description": "Represents a user's participation and progress in a specific challenge.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ChallengeParticipant entity."
+        },
+        "challengeId": {
+          "type": "string",
+          "description": "Reference to Challenge. (Relationship: Challenge 1:N ChallengeParticipant)"
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ChallengeParticipant)"
+        },
+        "score": {
+          "type": "number",
+          "description": "The participant's score in the challenge."
+        }
+      },
+      "required": ["id", "challengeId", "userProfileId", "score"]
     }
   },
   "auth": {
@@ -509,8 +578,44 @@
             }
           ]
         }
+      },
+      {
+        "path": "/challenges/{challengeId}",
+        "definition": {
+          "entityName": "Challenge",
+          "schema": {
+            "$ref": "#/backend/entities/Challenge"
+          },
+          "description": "Stores available challenges. Publicly readable.",
+          "params": [
+            {
+              "name": "challengeId",
+              "description": "The unique identifier for the challenge."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/challenges/{challengeId}/participants/{participantId}",
+        "definition": {
+          "entityName": "ChallengeParticipant",
+          "schema": {
+            "$ref": "#/backend/entities/ChallengeParticipant"
+          },
+          "description": "Stores participants for a given challenge. Readable by other participants.",
+          "params": [
+            {
+              "name": "challengeId",
+              "description": "The unique identifier for the challenge."
+            },
+            {
+              "name": "participantId",
+              "description": "The unique identifier for the participant, usually the user's ID."
+            }
+          ]
+        }
       }
     ],
-    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability. User-specific data is nested under the `/users/{userId}` path to ensure clear ownership and simplified security rules. Data that requires more complex authorization (e.g., collaborative workout plans) uses membership maps stored directly on the document to avoid `get()` calls in security rules. To facilitate the 'Progress Tracking' feature, `ProgressLog` entries are stored under each user's profile. This approach enables efficient querying and visualization of progress over time. \n\n**Authorization Independence:** User profiles, workout plans, nutrition entries, goals, and progress logs are all nested under `/users/{userId}`, eliminating the need for `get()` calls to verify ownership.\n\n**QAPs (Query-based Authorization and Privacy):**\n*   List all workouts for a user: This is achieved by querying `/users/{userId}/workoutPlans`. The security rules can easily verify `request.auth.uid == userId`.\n*   List all nutrition entries for a user: Similarly, query `/users/{userId}/nutritionEntries`.\n*   List all progress logs for a user: Query `/users/{userId}/progressLogs`. This structure allows secure listing of the progress logs as the security rules can check if the request comes from the user."
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability. User-specific data is nested under the `/users/{userId}` path to ensure clear ownership and simplified security rules. Data that requires more complex authorization (e.g., collaborative workout plans) uses membership maps stored directly on the document to avoid `get()` calls in security rules. To facilitate the 'Progress Tracking' feature, `ProgressLog` entries are stored under each user's profile. This approach enables efficient querying and visualization of progress over time. The new 'Challenges' feature is designed with a top-level `challenges` collection to allow public discovery of challenges. Participant data, which is more sensitive, is stored in a subcollection under each challenge (`/challenges/{challengeId}/participants/{participantId}`), allowing for more granular security rules (e.g., only other participants can view the scores).\n\n**Authorization Independence:** User profiles, workout plans, nutrition entries, goals, and progress logs are all nested under `/users/{userId}`, eliminating the need for `get()` calls to verify ownership.\n\n**QAPs (Query-based Authorization and Privacy):**\n*   List all workouts for a user: This is achieved by querying `/users/{userId}/workoutPlans`. The security rules can easily verify `request.auth.uid == userId`.\n*   List all nutrition entries for a user: Similarly, query `/users/{userId}/nutritionEntries`.\n*   List all progress logs for a user: Query `/users/{userId}/progressLogs`. This structure allows secure listing of the progress logs as the security rules can check if the request comes from the user."
   }
 }

@@ -1,4 +1,3 @@
-
 'use client';
 import {
   SidebarProvider,
@@ -19,6 +18,7 @@ import {
   Target,
   NotebookText,
   Dumbbell,
+  Swords,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -30,6 +30,7 @@ const menuItems = [
   { href: '/progress', label: 'Progreso', icon: LineChart },
   { href: '/goals', label: 'Metas', icon: Target },
   { href: '/nutrition', label: 'Nutrición', icon: NotebookText },
+  { href: '/challenges', label: 'Desafíos', icon: Swords },
 ];
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
