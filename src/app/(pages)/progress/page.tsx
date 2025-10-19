@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useMemo } from 'react';
@@ -8,7 +7,6 @@ import {
   CardTitle,
   CardDescription,
   CardContent,
-  CardFooter,
 } from '@/components/ui/card';
 import { ProgressForm } from './progress-form';
 import { useCollection } from '@/firebase/firestore/use-collection';
@@ -25,6 +23,8 @@ import {
 } from '@/components/ui/table';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import type { ProgressLog } from '@/lib/types';
+import { LineChart } from 'lucide-react';
 
 export default function ProgressPage() {
   const { firestore, user } = useFirebase();
@@ -41,7 +41,7 @@ export default function ProgressPage() {
     data: progressLogs,
     isLoading,
     error,
-  } = useCollection(progressLogsQuery);
+  } = useCollection<ProgressLog>(progressLogsQuery);
 
   const chartData = useMemo(() => {
     if (!progressLogs) return [];
@@ -57,7 +57,7 @@ export default function ProgressPage() {
         Seguimiento de Progreso
       </h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         <div className="lg:col-span-2 space-y-8">
           <Card>
             <CardHeader>
@@ -67,17 +67,18 @@ export default function ProgressPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {isLoading && <p>Cargando gráfico...</p>}
+              {isLoading && <div className="text-center p-8">Cargando gráfico...</div>}
               {error && (
                 <p className="text-destructive">
                   Error al cargar los datos del gráfico.
                 </p>
               )}
-              {chartData.length > 0 && <ProgressChart data={chartData} />}
-              {!isLoading && !error && chartData.length === 0 && (
-                <div className="text-center text-muted-foreground py-12">
-                  <p>Aún no hay datos para mostrar.</p>
-                  <p>Añade una entrada de progreso para empezar.</p>
+              {progressLogs && progressLogs.length > 0 && <ProgressChart data={chartData} />}
+              {!isLoading && !error && progressLogs && progressLogs.length === 0 && (
+                <div className="text-center text-muted-foreground py-12 border-2 border-dashed rounded-xl">
+                  <LineChart className="size-12 mx-auto text-muted-foreground/50 mb-4" />
+                  <h3 className="font-bold text-lg">Aún no hay datos para mostrar.</h3>
+                  <p className="text-sm">Añade una entrada de progreso para empezar.</p>
                 </div>
               )}
             </CardContent>
@@ -130,7 +131,7 @@ export default function ProgressPage() {
             </CardContent>
           </Card>
         </div>
-        <div>
+        <div className="lg:sticky lg:top-8">
           <Card>
             <CardHeader>
               <CardTitle>Registrar Progreso</CardTitle>

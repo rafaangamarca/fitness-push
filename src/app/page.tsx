@@ -1,3 +1,5 @@
+'use client'
+
 import {
   Card,
   CardContent,
@@ -12,6 +14,75 @@ import { Progress } from '@/components/ui/progress';
 import { ProgressChart } from '@/components/progress-chart';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useFirebase, useMemoFirebase } from '@/firebase/provider';
+import { useCollection } from '@/firebase';
+import { collection, query, where, limit, orderBy } from 'firebase/firestore';
+import type { Goal } from '@/lib/types';
+import { useMemo } from 'react';
+
+function ActiveGoalCard() {
+  const { firestore, user } = useFirebase();
+
+  const activeGoalQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(
+      collection(firestore, `users/${user.uid}/goals`),
+      where('currentValue', '<', 'targetValue'),
+      orderBy('currentValue', 'desc'),
+      orderBy('endDate', 'asc'),
+      limit(1)
+    );
+  }, [firestore, user]);
+
+  const { data: goals, isLoading } = useCollection<Goal>(activeGoalQuery);
+
+  const activeGoal = useMemo(() => goals?.[0], [goals]);
+
+  const progressPercentage = useMemo(() => {
+    if (!activeGoal) return 0;
+    return (activeGoal.currentValue / activeGoal.targetValue) * 100;
+  }, [activeGoal]);
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Meta Activa</CardTitle>
+        <CardDescription>Tu objetivo principal y tu progreso.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {isLoading && <p>Cargando meta...</p>}
+        {!isLoading && !activeGoal && (
+          <div className="text-center text-muted-foreground py-4">
+            <p>No tienes una meta activa.</p>
+            <Button variant="link" asChild><Link href="/goals">Crea una ahora</Link></Button>
+          </div>
+        )}
+        {activeGoal && (
+           <>
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-full bg-primary/10">
+                <Target className="w-6 h-6 text-primary" />
+              </div>
+              <div>
+                <p className="font-semibold">{activeGoal.name}</p>
+                <p className="text-sm text-muted-foreground">
+                  Objetivo: {activeGoal.targetValue} / Actual: {activeGoal.currentValue}
+                </p>
+              </div>
+            </div>
+            <Progress value={progressPercentage} className="h-2" />
+          </>
+        )}
+        <Button variant="outline" className="w-full" asChild>
+          <Link href="/goals">
+            Ver Todas las Metas <ArrowRight className="ml-2" />
+          </Link>
+        </Button>
+      </CardContent>
+    </Card>
+  )
+}
+
 
 export default function Page() {
   const heroImage = PlaceHolderImages.find((p) => p.id === '6');
@@ -49,31 +120,7 @@ export default function Page() {
             <ProgressChart />
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Meta Activa</CardTitle>
-            <CardDescription>Tu objetivo principal y tu progreso.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-full bg-primary/10">
-                <Target className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <p className="font-semibold">Perder 5kg</p>
-                <p className="text-sm text-muted-foreground">
-                  Objetivo: 75kg / Actual: 78kg
-                </p>
-              </div>
-            </div>
-            <Progress value={60} className="h-2" />
-            <Button variant="outline" className="w-full" asChild>
-              <Link href="/goals">
-                Ver Todas las Metas <ArrowRight className="ml-2" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+        <ActiveGoalCard />
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">

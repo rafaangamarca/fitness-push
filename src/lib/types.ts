@@ -1,3 +1,5 @@
+import { Timestamp } from "firebase/firestore";
+
 export type Exercise = {
   name: string;
   muscleGroup: string;
@@ -5,3 +7,21 @@ export type Exercise = {
   instructions: string;
   imageId: string;
 };
+
+export type ProgressLog = {
+    id: string;
+    date: Timestamp;
+    weight: number;
+    userProfileId: string;
+}
+
+export type Goal = {
+    id: string;
+    name: string;
+    description: string;
+    targetValue: number;
+    currentValue: number;
+    startDate: Timestamp;
+    endDate: Timestamp;
+    userProfileId: string;
+}
