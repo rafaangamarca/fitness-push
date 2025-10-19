@@ -41,8 +41,8 @@ export type Challenge = {
     id: string;
     name: string;
     description: string;
-    startDate: Timestamp;
-    endDate: Timestamp;
+    startDate: Timestamp | Date;
+    endDate: Timestamp | Date;
     metric: 'pasos' | 'minutos de entrenamiento';
     status: 'próximo' | 'activo' | 'completado';
 }

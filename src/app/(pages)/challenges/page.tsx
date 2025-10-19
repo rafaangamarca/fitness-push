@@ -29,8 +29,8 @@ const challenges: Challenge[] = [
     id: '1',
     name: 'Desafío de Pasos Semanal',
     description: 'Acumula la mayor cantidad de pasos esta semana.',
-    startDate: new Date('2024-07-22T00:00:00Z') as any,
-    endDate: new Date('2024-07-28T23:59:59Z') as any,
+    startDate: new Date('2024-07-22T00:00:00Z'),
+    endDate: new Date('2024-07-28T23:59:59Z'),
     metric: 'pasos',
     status: 'activo',
   },
@@ -38,8 +38,8 @@ const challenges: Challenge[] = [
     id: '2',
     name: 'Maestro del Cardio',
     description: 'Registra la mayor cantidad de minutos de entrenamiento de cardio.',
-    startDate: new Date('2024-07-29T00:00:00Z') as any,
-    endDate: new Date('2024-08-04T23:59:59Z') as any,
+    startDate: new Date('2024-07-29T00:00:00Z'),
+    endDate: new Date('2024-08-04T23:59:59Z'),
     metric: 'minutos de entrenamiento',
     status: 'próximo',
   },
@@ -86,7 +86,7 @@ export default function ChallengesPage() {
                 <div className="text-right">
                     <Badge variant="default" className="text-sm">Activo</Badge>
                     <p className="text-sm text-muted-foreground mt-1">
-                        Termina {formatDistanceToNowStrict(activeChallenge.endDate.toDate(), { locale: es, addSuffix: true })}
+                        Termina {formatDistanceToNowStrict(activeChallenge.endDate, { locale: es, addSuffix: true })}
                     </p>
                 </div>
             </div>
@@ -141,7 +141,7 @@ export default function ChallengesPage() {
                   <p className="font-semibold">{c.name}</p>
                   <p className="text-sm text-muted-foreground">{c.description}</p>
                    <p className="text-xs text-muted-foreground mt-1">
-                        Empieza el {format(c.startDate.toDate(), 'PPP', { locale: es })}
+                        Empieza el {format(c.startDate, 'PPP', { locale: es })}
                     </p>
                 </div>
                 <Button variant="outline">Unirse</Button>
