@@ -25,3 +25,14 @@ export type Goal = {
     endDate: Timestamp;
     userProfileId: string;
 }
+
+export type NutritionEntry = {
+    id: string;
+    date: Timestamp;
+    foodName: string;
+    calories: number;
+    protein: number;
+    carbs: number;
+    fat: number;
+    userProfileId: string;
+}
