@@ -2,7 +2,7 @@ import type { Exercise } from '@/lib/types';
 
 export const exercises: Exercise[] = [
   {
-    name: 'Press de Banca',
+    name: 'press banca',
     muscleGroup: 'Pecho',
     difficulty: 'Intermedio',
     instructions: 'Acuéstate en un banco plano, agarra la barra con un agarre de ancho medio y bájala hasta la mitad de tu pecho. Empuja la barra hacia arriba hasta que tus brazos estén completamente extendidos.',
