@@ -3,55 +3,55 @@
     {
       "id": "1",
       "description": "Person working out in a modern gym",
-      "imageUrl": "https://picsum.photos/seed/fitness1/1200/800",
+      "imageUrl": "https://images.unsplash.com/photo-1599058917212-d750089bc07e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxneW0lMjB3b3Jrb3V0fGVufDB8fHx8MTc2MDg2OTUyMnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gym workout"
     },
     {
       "id": "2",
       "description": "A healthy and colorful meal",
-      "imageUrl": "https://picsum.photos/seed/nutrition1/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjA4NDI0ODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "healthy food"
     },
     {
       "id": "3",
       "description": "Person running outdoors",
-      "imageUrl": "https://picsum.photos/seed/running1/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1531098666656-ada1e8801d42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxydW5uaW5nJTIwb3V0ZG9vcnN8ZW58MHx8fHwxNzYwOTA0MzcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "running outdoors"
     },
     {
       "id": "4",
       "description": "Person doing yoga or stretching",
-      "imageUrl": "https://picsum.photos/seed/yoga1/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1599447332412-6bc6830c815a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx5b2dhJTIwcG9zZXxlbnwwfHx8fDE3NjA4Mjc4MjR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "yoga pose"
     },
     {
       "id": "5",
       "description": "Dumbbells on a rack",
-      "imageUrl": "https://picsum.photos/seed/weights1/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1685633224784-6389eb0c3157?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxneW0lMjB3ZWlnaHRzfGVufDB8fHx8MTc2MDg0NDM2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "gym weights"
     },
     {
       "id": "6",
       "description": "Bench press exercise",
-      "imageUrl": "https://picsum.photos/seed/benchpress/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1689514226984-15f849652eaa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxOXx8cHJlc3MlMjBiYW5jYSUyMHBlY2hvJTIwZ3ltfGVufDB8fHx8MTc2MDkxNDEwOHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "bench press"
     },
     {
       "id": "7",
       "description": "Squat exercise",
-      "imageUrl": "https://picsum.photos/seed/squat/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1558611848-73f7eb4001a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiYXJiZWxsJTIwc3F1YXR8ZW58MHx8fHwxNzYwODUzMTkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "barbell squat"
     },
     {
       "id": "8",
       "description": "Deadlift exercise",
-      "imageUrl": "https://picsum.photos/seed/deadlift/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1706029831405-619b27e3260c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYXJiZWxsJTIwZGVhZGxpZnR8ZW58MHx8fHwxNzYwODgzOTYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "barbell deadlift"
     },
     {
       "id": "9",
       "description": "Pull-up exercise",
-      "imageUrl": "https://picsum.photos/seed/pullup/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1677165733273-dcc3724c00e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwdWxsJTIwdXB8ZW58MHx8fHwxNzYwODcyNDkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pull up"
     }
   ]
