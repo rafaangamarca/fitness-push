@@ -70,7 +70,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                         isActive={pathname.startsWith('/memberships')}
                         tooltip="Membresías"
                     >
-                        <Link href="#">
+                        <Link href="/memberships">
                             <Star />
                             <span>Membresías</span>
                         </Link>
